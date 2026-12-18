@@ -702,6 +702,7 @@ open class SoupStock: NSObject, Soup {
         queryIndex(indexPath) ?? createIndex(indexPath)
     }
 
+    @discardableResult
     open func createIndex(_ indexPath: String) -> SoupIndex {
         let index = StockIndex(path: indexPath, inSoup: self)
         indicesByPath[indexPath] = index
@@ -714,6 +715,7 @@ open class SoupStock: NSObject, Soup {
         indicesByPath[indexPath]
     }
 
+    @discardableResult
     open func createEntryIdentityIndex() -> SoupIdentityIndex {
         if let index = queryIdentityIndex(ILSoupEntryIdentityUUID) { return index }
         let index = StockIdentityIndex(path: ILSoupEntryIdentityUUID, inSoup: self)
@@ -727,6 +729,7 @@ open class SoupStock: NSObject, Soup {
         queryIdentityIndex(ILSoupEntryIdentityUUID)?.entry(withValue: entryIdentityUUID)
     }
 
+    @discardableResult
     open func createAncestryIndex() -> SoupAncestryIndex {
         if let index = queryAncestryIndex() { return index }
         let index = StockAncestryIndex(path: ILSoupEntryAncestorEntryHash, inSoup: self)
@@ -740,6 +743,7 @@ open class SoupStock: NSObject, Soup {
         indicesByPath[ILSoupEntryAncestorEntryHash] as? SoupAncestryIndex
     }
 
+    @discardableResult
     open func createValueIndex(_ indexPath: String) -> SoupIndex {
         if let existing = queryValueIndex(indexPath) { return existing }
         let index = StockIndex(path: indexPath, inSoup: self)
@@ -753,6 +757,7 @@ open class SoupStock: NSObject, Soup {
         indicesByPath[indexPath]
     }
 
+    @discardableResult
     open func createIdentityIndex(_ indexPath: String) -> SoupIdentityIndex {
         if let existing = queryIdentityIndex(indexPath) { return existing }
         let index = StockIdentityIndex(path: indexPath, inSoup: self)
@@ -766,6 +771,7 @@ open class SoupStock: NSObject, Soup {
         indicesByPath[indexPath] as? SoupIdentityIndex
     }
 
+    @discardableResult
     open func createTextIndex(_ indexPath: String) -> SoupTextIndex {
         if let existing = queryTextIndex(indexPath) { return existing }
         let index = StockTextIndex(path: indexPath, inSoup: self)
@@ -779,6 +785,7 @@ open class SoupStock: NSObject, Soup {
         indicesByPath[indexPath] as? SoupTextIndex
     }
 
+    @discardableResult
     open func createNumberIndex(_ indexPath: String) -> SoupNumberIndex {
         if let existing = queryNumberIndex(indexPath) { return existing }
         let index = StockNumberIndex(path: indexPath, inSoup: self)
@@ -792,6 +799,7 @@ open class SoupStock: NSObject, Soup {
         indicesByPath[indexPath] as? SoupNumberIndex
     }
 
+    @discardableResult
     open func createDateIndex(_ indexPath: String) -> SoupDateIndex {
         if let existing = queryDateIndex(indexPath) { return existing }
         let index = StockDateIndex(path: indexPath, inSoup: self)
@@ -805,6 +813,7 @@ open class SoupStock: NSObject, Soup {
         indicesByPath[indexPath] as? SoupDateIndex
     }
 
+    @discardableResult
     open func createSequence(_ sequencePath: String) -> SoupSequence {
         if let existing = querySequence(sequencePath) { return existing }
         let sequence = StockSequence(path: sequencePath)
@@ -818,6 +827,8 @@ open class SoupStock: NSObject, Soup {
         sequencesByPath[sequencePath]
     }
 
+    // MARK: -
+    
     open func indexEntry(_ entry: SoupEntry) {
         for index in indicesByPath.values {
             index.indexEntry(entry)
